@@ -71,6 +71,6 @@
     {/if}
   {/each}
   {#if !limit || value.length < limit}
-    <button on:click={addValue} class="bg-green">Add Value</button>
+    <button on:click={addValue} class="bg-green">Add {attribute.key}</button>
   {/if}
 {/if}

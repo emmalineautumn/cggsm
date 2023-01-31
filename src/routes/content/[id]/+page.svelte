@@ -16,7 +16,6 @@
   }
 
   $: if (form?.component && typeof form.component === 'string') {
-    console.log('hit');
     $ContentReady[form.component] = true;
   }
 </script>

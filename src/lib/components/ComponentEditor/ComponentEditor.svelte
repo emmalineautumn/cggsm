@@ -30,7 +30,7 @@
 
   const addField = () => {
     const index = fields.findIndex(f => f._id === currentField._id);
-    if (index) {
+    if (index > -1) {
       fields[index] = currentField;
     } else fields = [...fields, currentField];
     currentField = {

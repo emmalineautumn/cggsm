@@ -40,7 +40,7 @@
   }
 
   input, select {
-    @apply rounded-lg p-4 text-black
+    @apply rounded-lg p-4 text-black shadow-inner shadow-grizzly-100
   }
   select {
     height: 56px

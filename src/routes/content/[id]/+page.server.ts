@@ -59,7 +59,10 @@ export const actions: Actions = {
         }
       })
 
-      return {component: heritageString, success: true}
+      const res = {component: heritageString, success: true};
+      
+      console.log(res);
+      return res;
     } catch(e) {
       // 
       console.log(e);

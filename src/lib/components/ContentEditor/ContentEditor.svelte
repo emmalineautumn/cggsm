@@ -81,7 +81,7 @@
   {#each componentData?.attributes || [] as attribute}
     <div class="etched p-4">
       <h3 class="font-bold text-lg">{attribute.key}</h3>
-      <AttributeSelector {attribute} bind:value={content[attribute._id]} />
+      <AttributeSelector {attribute} bind:value={content[attribute._id || '']} />
     </div>
   {/each}
   <form action="?/save" method="POST" use:enhance>
@@ -98,7 +98,7 @@
       <input
         type="hidden"
         name={attribute._id}
-        value={JSON.stringify(content[attribute._id])}
+        value={JSON.stringify(content[attribute._id || ''])}
       />
     {/each}
     <button class="bg-green" type="submit" disabled={!(title && componentId) || !ready}
