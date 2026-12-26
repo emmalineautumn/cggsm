@@ -30,8 +30,9 @@
   />
 </div>
 
-<nav class="pane p-8 container">
-  <h1 class="text-5xl font-extrabold">CyborgGrizzly Game System Manager</h1>
+<nav class="glass bg-purple-100 p-8 container rounded-lg">
+  <h1 class="text-5xl font-extrabold">Game System Manager</h1>
+  <small class="italic text-xs">Lovingly crafted by CyborgGrizzly Games</small>
   <ul class="flex mt-4">
     {#each links as link}
       <li

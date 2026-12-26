@@ -2,7 +2,7 @@
   export let data: import('./$types').PageData;
 </script>
 
-<main class="pane mt-8 container">
+<main class="glass bg-purple-100 rounded-lg mt-8 container">
   <form method="POST">
     <button class="bg-grizzly-0 mb-4" type="submit">Create New Component</button>
   </form>

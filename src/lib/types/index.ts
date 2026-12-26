@@ -38,11 +38,12 @@ export interface IComponent{
 }
 
 export type Block = string | number | (string | number)[];
+export type Value = (Block | Record<string, Value>)[];
 
 export interface IContent {
   _id: string;
   component: string;
   title: string;
   refs: string[];
-  [key: string]: Block | Record<string, Block>;
+  // [key: string]: (Block | Record<string, Block>)[];
 }

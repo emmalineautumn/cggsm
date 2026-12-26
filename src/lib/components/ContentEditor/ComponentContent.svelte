@@ -3,7 +3,7 @@
   import { goto } from "$app/navigation";
   import { ComponentService } from "$lib/stores/ComponentStore";
   import { ContentReady, ContentService } from "$lib/stores/ContentStore";
-  import type { Block, IComponent } from "$lib/types";
+  import type { Block, IComponent, Value } from "$lib/types";
 
   import AttributeSelector from "./AttributeSelector.svelte";
 
@@ -13,15 +13,7 @@
 
   let formEl: HTMLButtonElement;
 
-  let values: Record<string, Block> = {};
-
-  ContentService()
-    .get(heritage.join("."))
-    .then(v => {
-      // console.log(v, heritage);
-      if ((v as unknown as string) === "undefined") return (values = {});
-      values = (v as Record<string, Block>) || {};
-    });
+  export let values: Record<string, Value>;
 
   $: {
     if (typeof window !== "undefined" && componentData?._id !== componentId) {
@@ -84,7 +76,7 @@
           </tbody>
         </table>
       </div>
-      {#each componentData.attributes.filter(a => a.value.startsWith("reference__") && a.value.startsWith("component__")) as attribute}
+      {#each componentData.attributes.filter(a => a.value.startsWith("reference__") || a.value.startsWith("component__")) as attribute}
         <AttributeSelector
           {attribute}
           {heritage}
@@ -100,24 +92,5 @@
         />
       {/each}
     {/if}
-    <form
-      action="?/component"
-      method="POST"
-      use:enhance={() => {
-        return ({ result }) => {
-          goto(location.pathname, { keepFocus: true, noScroll: true });
-        };
-      }}
-    >
-      <input type="hidden" name="heritage" value={heritage.join(".")} />
-      {#each Object.entries(values) as [name, value]}
-        {#if typeof value !== "object"}
-          <input type="hidden" {name} {value} />
-        {:else}
-          <input type="hidden" {name} value={JSON.stringify(value)} />
-        {/if}
-      {/each}
-      <button bind:this={formEl} class="hidden" type="submit" />
-    </form>
   </div>
 {/if}

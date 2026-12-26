@@ -2,12 +2,14 @@
   import { enhance } from "$app/forms";
   import { ComponentService } from "$lib/stores/ComponentStore";
   import { ContentReady, ContentStore } from "$lib/stores/ContentStore";
-  import type { IComponent, IContent } from "$lib/types";
+  import type { Block, IComponent, IContent, Value } from "$lib/types";
   import { toast } from "@zerodevx/svelte-toast";
   import AttributeSelector from "./AttributeSelector.svelte";
   import ChangeWarning from "./ChangeWarning.svelte";
 
-  export let content: IContent;
+  export let content: IContent & {
+    [key: string]: (Block | Record<string, Value>)[];
+  };
   export let componentList: Partial<IComponent>[];
 
   let title = content.title;
@@ -21,7 +23,16 @@
       // console.log('requesting... for some reason');
       ComponentService()
         .get(componentId)
-        .then(res => res && (componentData = res));
+        .then(res => {
+          if (res) {
+            componentData = res;
+            for (const field of componentData.attributes) {
+              const val = content[field._id!];
+              if (!val) content[field._id!] = [];
+              if (!Array.isArray(val)) content[field._id!] = [val];
+            }
+          }
+        });
   }
 
   $: ContentStore.set(content);
@@ -47,14 +58,9 @@
       target: "center",
     });
   };
-  let ready = true;
-  
-  $: {
-    ready = Object.values($ContentReady).every(a => a);
-  }
 </script>
 
-<main class="pane container mt-8 flex flex-col gap-4">
+<main class="glass bg-purple-100 rounded-lg container mt-8 flex flex-col gap-4">
   <div class="etched p-4">
     {#if !componentData}
       <select class="mr-4" bind:value={componentId}>
@@ -101,7 +107,27 @@
         value={JSON.stringify(content[attribute._id || ''])}
       />
     {/each}
-    <button class="bg-green" type="submit" disabled={!(title && componentId) || !ready}
+    <button class="bg-green" type="submit" disabled={!(title && componentId)}
+      >Save {title || "untitled"}</button
+    >
+  <form action="?/revision" method="POST" use:enhance>
+    <input type="hidden" name="title" value={title} />
+    <input type="hidden" name="component" value={componentId} />
+    {#each componentData?.attributes.filter(a => !a.value.startsWith("component__")) || [] as attribute}
+      <!-- {#if Array.isArray(values[attribute._id])}
+      {#each values[attribute._id] as value}
+      <input type="hidden" name={attribute._id} value={JSON.stringify(values[attribute._id])} />
+        
+      {/each}
+        {:else}
+        {/if} -->
+      <input
+        type="hidden"
+        name={attribute._id}
+        value={JSON.stringify(content[attribute._id || ''])}
+      />
+    {/each}
+    <button class="bg-green" type="submit" disabled={!(title && componentId)}
       >Save {title || "untitled"}</button
     >
   </form>

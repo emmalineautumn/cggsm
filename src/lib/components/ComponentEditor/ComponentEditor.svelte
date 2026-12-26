@@ -74,7 +74,7 @@
 </script>
 
 <div class="container mt-8 grid gap-8 grid-cols-3">
-  <section class="pane grid gap-4 col-span-2">
+  <section class="glass rounded-lg bg-purple-100 grid gap-4 col-span-2">
     <h2 class="text-xl font-bold">Create New Component</h2>
     <label>
       <span>Component Name:</span>
@@ -175,7 +175,7 @@
       {/if}
     </form>
   </section>
-  <aside class="pane">
+  <aside class="glass bg-purple-100 rounded-lg">
     <h2 class="text-xl font-bold">Metadata</h2>
     <div class="flex gap-4 w-full">
       <input

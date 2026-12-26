@@ -11,12 +11,16 @@ export const load: PageServerLoad = async ({ params }) => {
   const components: Partial<IComponent>[] = await (await Component.find({}, { name: 1 }).lean()).map(d => ({ name: d.name, _id: d._id.toString() }));
   const component: IComponent | null = await Component.findById(content.component, { __v: 0 }).lean();
 
+  const revision: IContent = await Revision.findById(params.id, { _id: 0, v: 0 }).lean();
+
   if (component) {
     component._id = component._id.toString();
     component.attributes = JSON.parse(JSON.stringify(component.attributes))
   }
 
-  return { content, components, component }
+  console.log(revision);
+
+  return { content: revision || content, components, component }
 }
 
 export const actions: Actions = {
@@ -24,7 +28,7 @@ export const actions: Actions = {
     const doc = formBody(await request.formData());
 
     const revision = await Revision.findById(params.id);
-    await Content.findOneAndUpdate({ _id: params.id }, {...(revision || {}), ...doc});
+    await Content.findOneAndUpdate({ _id: params.id }, { ...(revision || {}), ...doc });
     await revision?.remove();
 
     return { success: true, component: false }
@@ -59,11 +63,11 @@ export const actions: Actions = {
         }
       })
 
-      const res = {component: heritageString, success: true};
-      
+      const res = { component: heritageString, success: true };
+
       console.log(res);
       return res;
-    } catch(e) {
+    } catch (e) {
       // 
       console.log(e);
     }

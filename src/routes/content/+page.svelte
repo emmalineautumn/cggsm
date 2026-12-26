@@ -5,7 +5,7 @@
   export let data: PageData;
 </script>
 
-<main class="container pane mt-8">
+<main class="container glass bg-purple-100 rounded-lg mt-8">
   <form method="POST">
     <button type="submit" class="bg-grizzly-0 mb-4">Create New Content</button>
   </form>

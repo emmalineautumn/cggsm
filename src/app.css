@@ -101,6 +101,10 @@
     animation: floating-g 300s linear infinite forwards;
   }
 
+  .glass {
+    @apply border-2 border-t-white/10 border-l-white/10 border-b-black/20 border-r-black/20 backdrop:blur bg-opacity-10 p-4;
+  }
+
   .dash-card {
     @apply flex flex-wrap gap-4 items-center justify-center etched
   }

@@ -1,9 +1,9 @@
 <script lang="ts">
-  import type { Block, IAttribute } from '$lib/types';
+  import type { Block, IAttribute, Value } from '$lib/types';
   import { onMount } from 'svelte';
 
   export let attribute: IAttribute;
-  export let value: string | Record<string, Block> | undefined = undefined;
+  export let value: string | Record<string, Value> | undefined = undefined;
 
   let options: { _id: string; title: string }[] = [];
 
